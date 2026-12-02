@@ -1,8 +1,6 @@
 %nm "Test";
-%t "Title";
-%sb "Sub";
-%sm "Small Title";
-%p 
-"
-plaintext
-also %bld multiline %bld; !";
+%t "title";
+%sb "subtitle";
+%sm "smaller title";
+%p "paragraph
+%bld bold %bld";
