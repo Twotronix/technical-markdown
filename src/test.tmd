@@ -1,8 +1,10 @@
 %nm "Test";
 %t "Title" e;
 %sb "Subtitle";
-%sm "smaller title";
+%h "Section Heading";
 %sb "Inline Styles:";
 %p "paragraph
-%data%Code%data%, %bld%Bold%bld% And %itc%italics%itc%";
+%data%Code%data%
+%bld%Bold%bld%
+%itc%italics%itc%";
 %ln 1;

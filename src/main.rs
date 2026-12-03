@@ -5,7 +5,7 @@ mod web_assets;
 
 fn bold(text: &str) -> String {
     let mut result = String::new();
-    for (i, t) in text.split("%bld%").enumerate() {
+    for (i, t) in text.split("%b%").enumerate() {
         if !i % 2 == 0 {
             result.push_str("<b>");
             result.push_str(t);
@@ -20,7 +20,7 @@ fn bold(text: &str) -> String {
 
 fn italics(text: &str) -> String {
     let mut result = String::new();
-    for (i, t) in text.split("%itc%").enumerate() {
+    for (i, t) in text.split("%i%").enumerate() {
         if !i % 2 == 0 {
             result.push_str("<i>");
             result.push_str(t);
@@ -35,7 +35,7 @@ fn italics(text: &str) -> String {
 
 fn data(text: &str) -> String {
     let mut result = String::new();
-    for (i, t) in text.split("%data%").enumerate() {
+    for (i, t) in text.split("%ic%").enumerate() {
         if !i % 2 == 0 {
             result.push_str(r#"<span class="data">"#);
             result.push_str(t);
@@ -139,7 +139,7 @@ fn parse(input: &str, out: &str) -> io::Result<()> {
                 writeln!(f, "<h1>{}</h1>", line[1])?;
             }
             "%sb" => writeln!(f, "<h2>{}</h2>", line[1])?,
-            "%sm" => writeln!(f, "<h3>{}</h3>", line[1])?,
+            "%h" => writeln!(f, "<h3>{}</h3>", line[1])?,
             "%p" => {
                 writeln!(
                     f,
