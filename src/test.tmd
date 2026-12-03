@@ -1,6 +1,8 @@
 %nm "Test";
-%t "title";
-%sb "subtitle";
+%t "Title" e;
+%sb "Subtitle";
 %sm "smaller title";
+%sb "Inline Styles:";
 %p "paragraph
-%bld bold %bld";
+%data%Code%data%, %bld%Bold%bld% And %itc%italics%itc%";
+%ln 1;
