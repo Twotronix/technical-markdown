@@ -1,7 +1,5 @@
 pub fn get_start(title: &str) -> String {
-    return format!(
-        r#"
-<!DOCTYPE html>
+    format!(r#"<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -11,16 +9,16 @@ pub fn get_start(title: &str) -> String {
 </head>
 <body>"#,
         title
-    );
+    )
 }
 
 pub fn get_end() -> &'static str {
-    return r#"</body>
-</html>"#;
+r#"</body>
+</html>"#
 }
 
 pub fn get_css() -> &'static str {
-    return r#"* {
+    r#"* {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     margin: 0em;
 }
@@ -62,5 +60,5 @@ hr {
     background-color: hsla(0, 0%, 0%, 0.3);
     outline: none;
     border: none;
-}"#;
+}"#
 }

@@ -36,10 +36,44 @@ test.tmd:
 %h "Section Heading";
 %sb "Inline Styles:";
 %p "paragraph
-%ic%Code%ic%
+%data%Code%data%
 %bld%Bold%bld%
 %itc%italics%itc%";
 %ln 1;
+```
+Code Example:
+
+```rust
+mod read;
+mod web_assets;
+fn main() {
+    read::parse("test.tmd", "e").expect("Could not find file");
+}
+```
+
+Outputs:
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<h1>Title</h1>
+<h2>Subtitle</h2>
+<h3>Section Heading</h3>
+<h2>Inline Styles:</h2>
+<p>paragraph
+<br>%data%Code%data%
+<br>%bld%Bold%bld%
+<br>%itc%italics%itc%</p>
+<hr style="height:1px;">
+</body>
+</html>
+
 ```
 
 ## To do
