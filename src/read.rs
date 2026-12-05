@@ -122,10 +122,10 @@ pub fn parse(input: &str, out: &str) -> io::Result<()> {
     for line in &lines {
         match line[0].as_str() {
             "%t" => {
-                writeln!(f, "<h1>{}</h1>", line[1])?;
+                writeln!(f, "<h1>{}</h1>", find_inline_styling(&line[1].as_str()))?;
             }
-            "%sb" => writeln!(f, "<h2>{}</h2>", line[1])?,
-            "%h" => writeln!(f, "<h3>{}</h3>", line[1])?,
+            "%sb" => writeln!(f, "<h2>{}</h2>", find_inline_styling(&line[1].as_str()))?,
+            "%h" => writeln!(f, "<h3>{}</h3>", find_inline_styling(&line[1].as_str()))?,
             "%p" => {
                 writeln!(
                     f,
