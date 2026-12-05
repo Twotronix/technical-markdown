@@ -5,14 +5,12 @@ A small, self explanatory markdown language
 
 ## How to use
 
-Syntax:
-
 **Syntax Rules:**
 * Use A `';'` to end statements.
 * Use `"Value"` for all text-based values, and no quotes for integers (the only thing needing an integer as of now is `ln 1;`).
 * Although no quotes does work if you only have one word, I encourage using quotes to keep the code working as expected.
 * All commands start with `%`.
-* An element is called a *object*
+* An element is called an *object*
 
 Objects:
 
@@ -20,9 +18,9 @@ Objects:
 
 * **Title** = `%t "title-name";`
 * **Subtitle** = `%sb "subtitle-name";`
-* **Section Heading** = `%h "subtitle-name";`
+* **Section Heading** = `%h "section-name";`
 * **Paragraph** = `%p "plaintext";`
-* **Seperator** = `%ln 2;`
+* **Separator** = `%ln 2;` *the second value being the height in px*
 
 **Inline:**
 
@@ -35,11 +33,6 @@ Objects:
 * **Numbered Lists** = `%nl;`
 * **Bulleted Lists** = `%bl;`
 * **All List Items** = `%lo`
-
-## Notes
-
-* The specifier on the object `%ln` is the height in pixels (fallback is 1)
-
 
 test.tmd:
 ```
@@ -158,9 +151,8 @@ hr {
 }
 
 ```
-## Changelogs:
-* Folder now creates with the value for the `%nm "name"` tag, rather than the output paremeter
-* Numbered lists
-* Bulleted lists
+
 ## To do
 * Create an editor for this language, it will be available at a link once completed.
+
+*fun fact: i've been making this in a folder called 'ae' because when i made it i had no clue what to name it*

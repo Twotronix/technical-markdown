@@ -1,0 +1,7 @@
+%t "The Rust Programming Language";
+%p "Rust is a %i%memory%i% safe programming language,
+mainly due to it's strict compiler and the %i%%b%borrow checker%b%%i%"
+%ln 1;
+%p "Rust is used for a variety of reasons:";
+%nl;
+%lo "";

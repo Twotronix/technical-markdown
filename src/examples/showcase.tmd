@@ -1,0 +1,24 @@
+%nm "Name";
+%t "Title";
+%sb "Subtitle";
+%h "Section Heading";
+%p "Paragraph";
+%ln;
+%h "Numbered List";
+%nl;
+%lo "Number 1";
+%lo "Number 2";
+%lo "Number 3";
+%nl;
+%ln;
+%h "Bulleted List";
+%bl;
+%lo "Bulleted 1";
+%lo "Bulleted 2";
+%lo "Bulleted 3";
+%bl;
+%ln 1;
+%h "Inline Styles:";
+%p "%b%Bold%b%
+%i%Italics%i%
+%ic%Inline Code%ic%"
