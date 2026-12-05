@@ -1,8 +1,8 @@
+use crate::web_assets;
 use std::{
     fs::{self, OpenOptions},
     io::{self, Write},
 };
-use crate::web_assets;
 
 fn bold(text: &str) -> String {
     let mut result = String::new();
@@ -63,7 +63,6 @@ fn lex(file: &str) -> io::Result<Vec<Vec<String>>> {
         match c {
             '"' => {
                 in_quotes = !in_quotes;
-
             }
             c if c.is_whitespace() && !in_quotes => {
                 if !word.is_empty() {
@@ -73,7 +72,7 @@ fn lex(file: &str) -> io::Result<Vec<Vec<String>>> {
             ';' if !in_quotes => {
                 if !in_quotes && !word.is_empty() {
                     current_line.push(std::mem::take(&mut word));
-                } 
+                }
                 if !current_line.is_empty() {
                     lines.push(std::mem::take(&mut current_line));
                 }
@@ -97,36 +96,66 @@ fn find_inline_styling(text: &str) -> String {
     bold(&italics(&data(text)))
 }
 
-pub fn parse(input: &str, out: &str) -> io::Result<()> {
+pub fn parse(input: &str) -> io::Result<()> {
     let mut lines = lex(input)?;
-    fs::create_dir_all(out)?;
-    let output = format!("{out}/index.html");
-    let cssout = format!("{out}/styles.css");
-    let mut css = OpenOptions::new()
+    let mut name: String = String::from("markdown");
+    if lines[0][0] == "%nm" {
+        name = std::mem::take(&mut lines[0][1]);
+    }
+    let output: String = format!("{name}/index.html");
+    let cssout: String = format!("{name}/styles.css");
+    fs::create_dir_all(&name)?;
+    let mut in_list: bool = false;
+    let mut css: fs::File = OpenOptions::new()
         .write(true)
         .truncate(true)
         .create(true)
         .open(cssout)?;
 
     writeln!(css, "{}", web_assets::get_css())?;
-    let mut f = fs::OpenOptions::new()
+    let mut f: fs::File = fs::OpenOptions::new()
         .write(true)
         .create(true)
         .truncate(true)
         .open(output)?;
-    if lines[0][0] == "%nm" {
-        let name = std::mem::take(&mut lines[0][1]);
-        writeln!(f, "{}", web_assets::get_start(&name.to_string()))?;
-    }
-
-    for line in &lines {
+    writeln!(f, "{}", web_assets::get_start(&name.to_string()))?;
+    for line in &mut lines {
         match line[0].as_str() {
             "%t" => {
+                if in_list {
+                    panic!(
+                        "Cannot use a '{}' object other than %lo in a list!]",
+                        line[0]
+                    )
+                }
                 writeln!(f, "<h1>{}</h1>", find_inline_styling(&line[1].as_str()))?;
             }
-            "%sb" => writeln!(f, "<h2>{}</h2>", find_inline_styling(&line[1].as_str()))?,
-            "%h" => writeln!(f, "<h3>{}</h3>", find_inline_styling(&line[1].as_str()))?,
+            "%sb" => {
+                if in_list {
+                    panic!(
+                        "Cannot use a '{}' object other than '%lo' in a list!",
+                        line[0],
+                    )
+                }
+                writeln!(f, "<h2>{}</h2>", find_inline_styling(&line[1].as_str()))?;
+            }
+
+            "%h" => {
+                if in_list {
+                    panic!(
+                        "Cannot use a '{}' object other than '%lo' in a list!",
+                        line[0]
+                    )
+                }
+                writeln!(f, "<h3>{}</h3>", find_inline_styling(&line[1].as_str()))?;
+            }
             "%p" => {
+                if in_list {
+                    panic!(
+                        "Cannot use a '{}' object other than '%lo' in a list!",
+                        line[0]
+                    )
+                }
                 writeln!(
                     f,
                     "<p>{}</p>",
@@ -134,10 +163,46 @@ pub fn parse(input: &str, out: &str) -> io::Result<()> {
                 )?;
             }
             "%ln" => {
-                writeln!(f, r#"<hr style="height:{}px;">"#, line[1])?;
+                if in_list {
+                    panic!(
+                        "Cannot use a '{}' object other than '%lo' in a list!",
+                        line[0]
+                    )
+                }
+                let mut h = String::from("1");
+                if line.len() >= 2 {
+                    h = std::mem::take( &mut line[1]);
+                }
+                writeln!(f, r#"<hr style="height:{}px;">"#, h)?;
+            }
+            "%bl" => {
+                if !in_list {
+                    writeln!(f, "<ul>")?;
+                } else {
+                    writeln!(f, "</ul>")?;
+                }
+                in_list = !in_list;
+            }
+            "%nl" => {
+                if !in_list {
+                    writeln!(f, "<ol>")?;
+                } else {
+                    writeln!(f, "</ol>")?;
+                }
+                in_list = !in_list;
+            }
+            "%lo" => {
+                if !in_list {
+                    f.set_len(0)?;
+                    panic!("Should be in list to use object '%lo'");
+                }
+                writeln!(f, "<li>{}</li>", find_inline_styling(&line[1].as_str()))?;
             }
             _ => {}
         }
+    }
+    if in_list {
+        panic!("Unclosed list, consider ending list with '%bl' or '%nl'");
     }
     writeln!(f, "{}", web_assets::get_end())?;
     Ok(())

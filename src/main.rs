@@ -1,5 +1,5 @@
 mod read;
 mod web_assets;
 fn main() {
-    read::parse("test.tmd", "e").expect("Could not find file");
+    read::parse("test.tmd").expect("Could not find file");
 }

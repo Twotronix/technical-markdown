@@ -1,5 +1,6 @@
 pub fn get_start(title: &str) -> String {
-    format!(r#"<!DOCTYPE html>
+    format!(
+        r#"<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -13,7 +14,7 @@ pub fn get_start(title: &str) -> String {
 }
 
 pub fn get_end() -> &'static str {
-r#"</body>
+    r#"</body>
 </html>"#
 }
 
@@ -42,7 +43,7 @@ h3 {
     font-size: 1.7em;
 }
 
-p {
+p, li {
     margin-top: 0.75em;
     font-size: 1.25em;
     line-height: 1.5em;
