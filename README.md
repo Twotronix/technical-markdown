@@ -154,5 +154,3 @@ hr {
 
 ## To do
 * Create an editor for this language, it will be available at a link once completed.
-
-*fun fact: i've been making this in a folder called 'ae' because when i made it i had no clue what to name it*
