@@ -198,6 +198,9 @@ pub fn parse(input: &str) -> io::Result<()> {
                 }
                 writeln!(f, "<li>{}</li>", find_inline_styling(&line[1].as_str()))?;
             }
+            "%cb" => {
+                writeln!(f, r#"<div class="code-block"><p class="block-data">{}</p></div>"#, data(&line[1].as_str()))?;
+            }
             _ => {}
         }
     }

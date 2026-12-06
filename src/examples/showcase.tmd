@@ -22,3 +22,7 @@
 %p "%b%Bold%b%
 %i%Italics%i%
 %ic%Inline Code%ic%"
+%ln 2;
+%cb "fn main() {
+    println!("Made in Rust"!);
+}";

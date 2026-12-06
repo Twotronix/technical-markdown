@@ -56,10 +56,33 @@ p, li {
     padding: 0.1em;
     font-family: monospace;
 }
+.block-data {
+    margin-top: 0.75em;
+    font-size: 1.25em;
+    background-color: hsl(0, 0%, 95%);
+    border-radius: 0.3em;
+    padding: 0.1em;
+    font-family: monospace;
+}
 hr {
     margin-top: 2em;
     background-color: hsla(0, 0%, 0%, 0.3);
     outline: none;
     border: none;
-}"#
+}
+.code-block {
+    margin-top: 3em;
+    margin-bottom: 3em;
+    width: fit-content;
+    background-color: hsl(0, 0%, 95%);
+    border-radius: 2em;
+    font-family: monospace;
+    font-size: 1.3em;
+
+}
+
+.code-block .block-data {
+    white-space: pre-wrap;
+}
+"#
 }
